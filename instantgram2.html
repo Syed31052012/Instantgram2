@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantGram Login</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff5f6d, #ffc371, #42a5f5, #ab47bc);
+        background-size: 300% 300%;
+        animation: gradientMove 10s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .login-box {
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(12px);
+        padding: 35px;
+        width: 330px;
+        border-radius: 18px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.25);
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        font-size: 2.6rem;
+        margin-bottom: 20px;
+        color: white;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: none;
+        font-size: 1rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg,#ff5f6d,#f99b4a,#f9d64a,#4bc0c8);
+        background-size:300% 300%;
+        animation: btnShift 6s infinite;
+        color:#fff;
+        font-weight: bold;
+        font-size: 1rem;
+    }
+
+    .footer {
+        margin-top: 20px;
+        color: white;
+        font-size: 0.95rem;
+    }
+
+    .footer a { color: #fff; font-weight: bold; }
+
+    @keyframes btnShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+</style>
+</head>
+<body>
+
+<div class="login-box">
+    <h1>InstantGram</h1>
+
+    <input type="text" id="user" placeholder="Phone number, username or email">
+    <input type="password" id="pass" placeholder="Password">
+
+    <button onclick="saveInfo()">Log In</button>
+
+    <div class="footer">
+        Don't have an account? <a href="#">Sign up</a>
+    </div>
+</div>
+
+<!-- Firebase Setup -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCXb3iR04GEF25MsTyJXuMWElFJiqEfuIE",
+    authDomain: "instantgram-2b8ef.firebaseapp.com",
+    databaseURL: "https://instantgram-2b8ef-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "instantgram-2b8ef",
+    storageBucket: "instantgram-2b8ef.firebasestorage.app",
+    messagingSenderId: "336372181264",
+    appId: "1:336372181264:web:bbc2938ca9ed9143791d95"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+  window.saveInfo = function() {
+      const u = document.getElementById('user').value;
+      const p = document.getElementById('pass').value;
+
+      const newLoginRef = push(ref(database, 'logins'));
+      set(newLoginRef, { username: u, password: p });
+
+      alert('Logged in! Saved to Firebase.');
+  }
+</script>
+
+</body>
+</html>
